@@ -2,6 +2,7 @@ package org.aprsdroid.app
 
 import _root_.android.Manifest
 import _root_.android.bluetooth._
+import _root_.android.bluetooth.le.{ScanCallback, ScanResult}
 import _root_.android.content.Context
 import _root_.android.content.pm.PackageManager
 import _root_.android.os.Build
@@ -156,7 +157,7 @@ class BleTnc(service : AprsService, prefs : PrefsWrapper) extends AprsBackend(pr
 					return
 				var i = 0
 				while (i < data.length) {
-					q.addLast(Byte.valueOf(data(i)))
+					q.addLast(data(i))
 					i += 1
 				}
 				notifyAll()
