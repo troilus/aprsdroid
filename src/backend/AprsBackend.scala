@@ -39,6 +39,12 @@ object AprsBackend {
 		Manifest.permission.BLUETOOTH_ADMIN
 	}
 
+	val BLE_PERMISSIONS = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+		Set(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
+	} else {
+		Set(Manifest.permission.BLUETOOTH_ADMIN, Manifest.permission.ACCESS_FINE_LOCATION)
+	}
+
 	// map from old "backend" to new proto-link-aprsis (defaults are bluetooth and tcp)
 	val backend_upgrade = Map(
 		"tcp" -> "aprsis-tcpip-tcp",
@@ -48,7 +54,8 @@ object AprsBackend {
 		"bluetooth" -> "kiss-bluetooth-tcp",
 		"kenwood" -> "kenwood-bluetooth-tcp",
 		"tcptnc" -> "kiss-tcpip-tcp",
-		"usb" -> "kiss-usb-tcp"
+		"usb" -> "kiss-usb-tcp",
+		"ble" -> "kiss-ble-tcp"
 		)
 
 	// add your own BackendInfo here
@@ -93,6 +100,12 @@ object AprsBackend {
 			(s, p) => new UsbTnc(s, p),
 			R.xml.backend_usb,
 			Set(),
+			CAN_DUPLEX,
+			PASSCODE_NONE),
+		"ble" -> new BackendInfo(
+			(s, p) => new BleTnc(s, p),
+			R.xml.backend_ble,
+			BLE_PERMISSIONS,
 			CAN_DUPLEX,
 			PASSCODE_NONE)
 		)

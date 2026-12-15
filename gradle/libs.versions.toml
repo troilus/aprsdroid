@@ -1,0 +1,11 @@
+[versions]
+agp = "8.7.3"
+scalaAndroid = "25.0417.2204"
+scalaLibrary = "2.11.12"
+
+[libraries]
+scala-library = { group = "org.scala-lang", name = "scala-library", version.ref = "scalaLibrary" }
+
+[plugins]
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+scalaAndroid = { id = "com.soundcorset.scala-android", version.ref = "scalaAndroid" }

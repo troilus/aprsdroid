@@ -206,6 +206,7 @@
 <string name="p_aprsis_udp">UDP (send only)</string>
 <!-- array of TNC link types -->
 <string name="p_link_bt">Bluetooth SPP</string>
+<string name="p_link_ble">Bluetooth LE (BLE)</string>
 <string name="p_link_tcpip">TCP/IP</string>
 <string name="p_link_usb">USB Serial</string>
 <!-- array of location sources -->
@@ -401,6 +402,16 @@
 <!-- connecting to [device name] channel [bluetooth channel id] -->
 <string name="bt_connecting_to_channel">Connecting to %s channel %d…</string>
 <string name="bt_connected">Connected to TNC.</string>
+<!-- Bluetooth LE (BLE) KISS TNC settings -->
+<string name="p_ble_name">BLE adapter name</string>
+<string name="p_ble_name_summary">Scan for a device whose name contains this</string>
+<string name="p_ble_name_entry">Enter part of the BLE adapter name (default: BF_Writer)</string>
+<string name="p_ble_mac">BLE adapter address (optional)</string>
+<string name="p_ble_mac_summary">Skip scanning and connect to this MAC address</string>
+<string name="p_ble_mac_entry">Enter the BLE adapter MAC address</string>
+<string name="ble_error_permissions">Bluetooth permissions are missing. Open Connection Preferences and select the BLE link again to grant them.</string>
+<string name="ble_error_notfound">BLE adapter "%s" not found. Check that it is powered and in range.</string>
+<string name="ble_error_scan">BLE scan failed (code %d).</string>
 <string name="bt_reconnecting">Reconnecting in 3s…</string>
 
 

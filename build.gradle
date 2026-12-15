@@ -15,8 +15,6 @@ buildscript {
 plugins {
 	// obtain revision from git
 	id 'org.ajoberstar.grgit' version '5.3.2'
-	// https://github.com/Triple-T/gradle-play-publisher#usage
-	id("com.github.triplet.play") version "3.13.0"
 	alias(libs.plugins.androidApplication)
 	alias(libs.plugins.scalaAndroid)
 }
@@ -35,7 +33,13 @@ scala.scalaVersion = "2.11.12"
 
 ext {
 	build_date = new Date().format('yyyy-MM-dd')
-	build_revision = grgit.describe(tags: true)
+	build_revision = {
+		try {
+			grgit.describe(tags: true)
+		} catch (Exception e) {
+			"ble-" + grgit.head().abbreviatedId
+		}
+	}()
 	build_version = "APRSdroid ${build_revision} ${build_date}"
 }
 
@@ -64,8 +68,8 @@ def mapsApiKey() {
 
 android {
 	namespace 'org.aprsdroid.app'
+	compileSdk = 35
 	defaultConfig {
-		compileSdk = 35
 		minSdk = 14
 		targetSdk = 35
 		versionName "$build_revision"
@@ -136,11 +140,6 @@ android {
 		disable 'MissingTranslation'
 		disable 'InvalidPackage'
 	}
-}
-
-play {
-	serviceAccountCredentials = file('play-publish-credentials.json')
-	track = 'beta'
 }
 
 dependencies {

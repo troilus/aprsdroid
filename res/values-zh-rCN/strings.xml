@@ -187,6 +187,7 @@
 <string name="p_aprsis_udp">UDP (只发送)</string>
 <!-- array of TNC link types -->
 <string name="p_link_bt">蓝牙SPP</string>
+<string name="p_link_ble">蓝牙 BLE（K 头适配器）</string>
 <string name="p_link_tcpip">TCP/IP</string>
 <string name="p_link_usb">USB串口</string>
 <!-- array of location sources -->
@@ -389,6 +390,16 @@
 <string name="bt_connecting_to_channel">连接到 %s 频道 %d</string>
 <string name="bt_connected">连接到TNC</string>
 <string name="bt_reconnecting">3秒内重连...</string>
+<!-- Bluetooth LE (BLE) KISS TNC settings -->
+<string name="p_ble_name">BLE 适配器名称</string>
+<string name="p_ble_name_summary">扫描名称包含该字符串的设备</string>
+<string name="p_ble_name_entry">输入 BLE 适配器名称的一部分（默认 BF_Writer）</string>
+<string name="p_ble_mac">BLE 适配器地址（可选）</string>
+<string name="p_ble_mac_summary">填写后跳过扫描，直接连接该 MAC 地址</string>
+<string name="p_ble_mac_entry">输入 BLE 适配器的 MAC 地址</string>
+<string name="ble_error_permissions">缺少蓝牙权限。请打开“连接设置”重新选择 BLE 链路以授予权限。</string>
+<string name="ble_error_notfound">未找到 BLE 适配器“%s”。请确认适配器已通电并在范围内。</string>
+<string name="ble_error_scan">BLE 扫描失败（错误码 %d）。</string>
 
 
 <string name="afsk_info_sco_req">正在请求蓝牙SCO连接...</string>
